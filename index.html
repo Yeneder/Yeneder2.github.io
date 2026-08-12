@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Casa de Nadie — Restaurante & Barra</title>
+<meta name="description" content="Casa de Nadie. Cocina venezolana-caribeña y barra de autor. La puerta que nadie cierra.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0b0b0a;
+    --black-soft:#141412;
+    --paper:#f3efe7;
+    --paper-dim:#e6ded0;
+    --grey:#96907f;
+    --grey-on-paper:#7a7568;
+    --line-on-black:rgba(243,239,231,.16);
+    --line-on-paper:rgba(11,11,10,.14);
+    --serif:'Fraunces', serif;
+    --sans:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    background:var(--black);
+    color:var(--paper);
+    font-family:var(--sans);
+    font-size:16px;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  img,svg{display:block;max-width:100%;}
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;background:none;border:none;color:inherit;}
+  ul{list-style:none;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 32px;}
+  ::selection{background:var(--paper);color:var(--black);}
+
+  :focus-visible{outline:1.5px solid currentColor;outline-offset:4px;}
+
+  /* ---------- NAV ---------- */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;align-items:center;justify-content:space-between;
+    padding:22px 32px;
+    background:rgba(11,11,10,0);
+    border-bottom:1px solid transparent;
+    transition:background .4s ease, border-color .4s ease, padding .4s ease;
+  }
+  .nav.scrolled{
+    background:rgba(11,11,10,.92);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line-on-black);
+    padding:14px 32px;
+  }
+  .nav-mark{
+    font-family:var(--serif);
+    font-size:19px;
+    letter-spacing:.02em;
+    font-weight:500;
+  }
+  .nav-mark em{font-style:italic;font-weight:400;opacity:.75;}
+  .nav-links{display:flex;align-items:center;gap:36px;}
+  .nav-links a{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    opacity:.75;
+    transition:opacity .25s;
+    position:relative;
+  }
+  .nav-links a:hover{opacity:1;}
+  .nav-cta{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    border:1px solid var(--line-on-black);
+    padding:9px 18px;
+    border-radius:100px;
+    transition:background .25s, color .25s;
+  }
+  .nav-cta:hover{background:var(--paper);color:var(--black);}
+  .nav-burger{display:none;flex-direction:column;gap:5px;width:26px;}
+  .nav-burger span{display:block;height:1px;background:var(--paper);width:100%;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;
+    padding:120px 24px 80px;
+    position:relative;
+  }
+  .hero-eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.25em;
+    text-transform:uppercase;
+    color:var(--grey);
+    margin-bottom:28px;
+    opacity:0;
+    animation:fadeUp .9s ease .2s forwards;
+  }
+  .door-scene{
+    width:120px;height:184px;
+    perspective:900px;
+    margin-bottom:34px;
+    position:relative;
+    opacity:0;
+    animation:fadeUp .9s ease .35s forwards;
+  }
+  .door-frame{
+    position:absolute;inset:0;
+    border:1.5px solid var(--paper);
+    opacity:.55;
+    animation:frameGlow 2s ease-in-out 3s infinite;
+  }
+  .door-frame::after{
+    content:'';
+    position:absolute;
+    right:14px;top:50%;
+    width:5px;height:5px;
+    border-radius:50%;
+    background:var(--paper);
+    opacity:.7;
+    transform:translateY(-50%);
+  }
+  .door-leaf{
+    position:absolute;inset:0;
+    background:var(--black);
+    border:1.5px solid var(--paper);
+    transform-origin:left center;
+    animation:doorOpen 1.6s cubic-bezier(.7,0,.3,1) 1.3s forwards;
+  }
+  @keyframes doorOpen{
+    to{transform:rotateY(-108deg);opacity:.35;}
+  }
+  @keyframes frameGlow{
+    0%,100%{box-shadow:0 0 0 rgba(243,239,231,0);border-color:var(--paper);}
+    50%{box-shadow:0 0 22px 2px rgba(243,239,231,.28);border-color:#fff;}
+  }
+  h1.wordmark{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(52px,11vw,128px);
+    line-height:.92;
+    letter-spacing:-.01em;
+    opacity:0;
+    animation:fadeUp 1s ease .5s forwards;
+  }
+  h1.wordmark .de{
+    display:block;
+    font-size:.32em;
+    font-weight:400;
+    font-style:italic;
+    letter-spacing:.02em;
+    color:var(--grey);
+    margin-bottom:.08em;
+  }
+  .hero-tagline{
+    margin-top:26px;
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--grey);
+    max-width:420px;
+    opacity:0;
+    animation:fadeUp 1s ease .7s forwards;
+  }
+  .scroll-cue{
+    position:absolute;
+    bottom:38px;left:50%;
+    transform:translateX(-50%);
+    display:flex;flex-direction:column;align-items:center;gap:10px;
+    opacity:0;
+    animation:fadeUp 1s ease 1.1s forwards, bob 2.4s ease-in-out 2.1s infinite;
+  }
+  .scroll-cue span{
+    font-family:var(--mono);font-size:10px;letter-spacing:.2em;
+    text-transform:uppercase;color:var(--grey);
+  }
+  .scroll-cue i{width:1px;height:34px;background:linear-gradient(var(--grey),transparent);}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:translateY(0);}}
+  @keyframes bob{0%,100%{transform:translate(-50%,0);}50%{transform:translate(-50%,8px);}}
+
+  /* ---------- TICKET EDGES ---------- */
+  .edge{height:15px;width:100%;}
+  .edge-to-paper{
+    background:
+      linear-gradient(135deg, var(--paper) 50%, transparent 50%) 0 0/16px 16px,
+      linear-gradient(45deg, var(--paper) 50%, transparent 50%) 0 0/16px 16px;
+    background-repeat:repeat-x;
+  }
+  .edge-to-black{
+    background:
+      linear-gradient(135deg, var(--black) 50%, transparent 50%) 0 0/16px 16px,
+      linear-gradient(45deg, var(--black) 50%, transparent 50%) 0 0/16px 16px;
+    background-repeat:repeat-x;
+  }
+
+  /* ---------- SECTION: CONCEPT (paper bg) ---------- */
+  .concept{
+    background:var(--paper);
+    color:var(--black);
+    padding:110px 0 100px;
+  }
+  .concept-grid{
+    display:grid;
+    grid-template-columns:.85fr 1.15fr;
+    gap:64px;
+    align-items:start;
+  }
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:11px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+    color:var(--grey-on-paper);
+    display:flex;align-items:center;gap:12px;
+  }
+  .eyebrow::before{content:'';width:26px;height:1px;background:currentColor;}
+  .concept h2{
+    font-family:var(--serif);
+    font-weight:500;
+    font-style:italic;
+    font-size:clamp(30px,4vw,44px);
+    line-height:1.18;
+    margin-top:18px;
+  }
+  .concept-body p{
+    font-size:17px;
+    line-height:1.75;
+    color:#3a372f;
+    margin-bottom:20px;
+    max-width:52ch;
+  }
+  .concept-body p:last-child{margin-bottom:0;}
+  .concept-stats{
+    display:flex;
+    gap:40px;
+    margin-top:44px;
+    padding-top:30px;
+    border-top:1px solid var(--line-on-paper);
+  }
+  .stat-num{font-family:var(--serif);font-size:32px;font-weight:500;}
+  .stat-label{font-family:var(--mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--grey-on-paper);margin-top:4px;}
+
+  /* reveal utility */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.6,.2,1), transform .8s cubic-bezier(.2,.6,.2,1);}
+  .reveal.in-view{opacity:1;transform:translateY(0);}
+  .reveal-delay-1.in-view{transition-delay:.1s;}
+  .reveal-delay-2.in-view{transition-delay:.2s;}
+  .reveal-delay-3.in-view{transition-delay:.3s;}
+
+  /* ---------- SECTION: MENU (paper bg) ---------- */
+  .menu-section{
+    background:var(--paper);
+    color:var(--black);
+    padding:20px 0 100px;
+  }
+  .menu-head{
+    text-align:center;
+    margin-bottom:54px;
+  }
+  .menu-head .eyebrow{justify-content:center;}
+  .menu-head .eyebrow::before{display:none;}
+  .menu-head h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(36px,6vw,58px);
+    margin-top:14px;
+  }
+  .tabs{
+    display:flex;
+    justify-content:center;
+    gap:6px;
+    margin-bottom:54px;
+    flex-wrap:wrap;
+  }
+  .tab-btn{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    padding:12px 26px;
+    border:1px solid var(--line-on-paper);
+    border-radius:100px;
+    color:var(--grey-on-paper);
+    transition:all .25s ease;
+  }
+  .tab-btn.active{
+    background:var(--black);
+    color:var(--paper);
+    border-color:var(--black);
+  }
+  .tab-btn:hover:not(.active){border-color:var(--black);color:var(--black);}
+
+  .tab-panel{display:none;max-width:840px;margin:0 auto;}
+  .tab-panel.active{display:block;}
+
+  .cat{
+    border-bottom:1px solid var(--line-on-paper);
+  }
+  .cat:first-child{border-top:1px solid var(--line-on-paper);}
+  .cat-head{
+    width:100%;
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:16px;
+    padding:22px 4px;
+    text-align:left;
+  }
+  .cat-head-left{display:flex;align-items:baseline;gap:14px;}
+  .cat-num{font-family:var(--mono);font-size:11px;color:var(--grey-on-paper);}
+  .cat-name{
+    font-family:var(--serif);
+    font-weight:500;
+    font-size:22px;
+    letter-spacing:.01em;
+  }
+  .cat-count{font-family:var(--mono);font-size:11px;color:var(--grey-on-paper);}
+  .cat-toggle{
+    width:22px;height:22px;
+    position:relative;
+    flex-shrink:0;
+  }
+  .cat-toggle::before,.cat-toggle::after{
+    content:'';position:absolute;background:var(--black);
+    top:50%;left:50%;transform:translate(-50%,-50%);
+  }
+  .cat-toggle::before{width:12px;height:1px;}
+  .cat-toggle::after{width:1px;height:12px;transition:transform .3s ease;}
+  .cat.open .cat-toggle::after{transform:translate(-50%,-50%) rotate(90deg);opacity:0;}
+
+  .cat-body{
+    max-height:0;
+    overflow:hidden;
+    transition:max-height .5s cubic-bezier(.2,.7,.3,1);
+  }
+  .cat-items{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(230px,1fr));
+    gap:34px 22px;
+    padding:10px 4px 30px;
+  }
+  .item-card{display:flex;flex-direction:column;}
+  .item-img{
+    position:relative;
+    aspect-ratio:4/3;
+    overflow:hidden;
+    background:linear-gradient(150deg,var(--black-soft),var(--black));
+    border:1px solid var(--line-on-paper);
+  }
+  .item-img.reveal{transform:scale(.92) translateY(14px);}
+  .item-img.reveal.in-view{transform:scale(1) translateY(0);}
+  .item-img-glow{position:absolute;inset:0;}
+  .item-icon{
+    position:absolute;top:50%;left:50%;
+    width:52%;height:52%;
+    transform:translate(-50%,-50%);
+    opacity:.8;
+    transition:transform .6s cubic-bezier(.2,.6,.2,1);
+  }
+  .item-card:hover .item-icon{transform:translate(-50%,-50%) scale(1.08);}
+  .img-tag{
+    position:absolute;left:10px;bottom:9px;
+    font-family:var(--mono);font-size:8.5px;letter-spacing:.08em;text-transform:uppercase;
+    color:var(--paper);opacity:.4;
+  }
+  .item-card-body{padding-top:14px;}
+  .item-card-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 10px;}
+  .item-card .item-name{
+    font-size:13.5px;font-weight:500;letter-spacing:.01em;text-transform:uppercase;
+    flex:1 1 140px;
+    min-width:0;
+  }
+  .item-card .item-price{font-family:var(--mono);font-size:13px;white-space:nowrap;color:var(--grey-on-paper);flex-shrink:0;}
+  .item-card .item-desc{display:block;font-size:12.5px;color:var(--grey-on-paper);line-height:1.55;margin-top:6px;}
+
+  /* zoom hint + click-to-enlarge */
+  .item-img{cursor:pointer;}
+  .item-img::after{
+    content:'+';
+    position:absolute;right:10px;top:10px;
+    width:26px;height:26px;
+    border-radius:50%;
+    background:rgba(0,0,0,.45);
+    border:1px solid rgba(243,239,231,.4);
+    color:var(--paper);
+    font-family:var(--mono);font-size:15px;
+    display:flex;align-items:center;justify-content:center;
+    opacity:0;
+    transition:opacity .3s ease;
+    pointer-events:none;
+  }
+  .item-card:hover .item-img::after,
+  .item-img:focus-visible::after{opacity:1;}
+  .item-img:focus-visible{outline:1.5px solid var(--paper);outline-offset:3px;}
+
+  /* ---------- LIGHTBOX (vista ampliada de producto) ---------- */
+  .lightbox{
+    position:fixed;inset:0;
+    background:rgba(10,10,10,.92);
+    display:flex;align-items:center;justify-content:center;
+    z-index:200;
+    opacity:0;pointer-events:none;
+    transition:opacity .35s ease;
+    padding:30px;
+  }
+  .lightbox.open{opacity:1;pointer-events:auto;}
+  .lightbox-close{
+    position:absolute;top:22px;right:22px;
+    width:38px;height:38px;
+    border:1px solid var(--line-on-black);
+    border-radius:50%;
+    background:transparent;
+    color:var(--paper);
+    font-size:20px;line-height:1;
+    display:flex;align-items:center;justify-content:center;
+    transition:transform .25s ease,border-color .25s ease;
+  }
+  .lightbox-close:hover{transform:rotate(90deg);border-color:var(--paper);}
+  .lightbox-box{
+    position:relative;
+    width:min(92vw,480px);
+    aspect-ratio:4/3;
+    background:linear-gradient(150deg,var(--black-soft),var(--black));
+    border:1px solid var(--line-on-black);
+    overflow:hidden;
+    transform:scale(.92);
+    transition:transform .35s cubic-bezier(.2,.7,.3,1);
+  }
+  .lightbox.open .lightbox-box{transform:scale(1);}
+  .lightbox-glow{position:absolute;inset:0;}
+  .lightbox-icon{
+    position:absolute;top:50%;left:50%;
+    width:44%;height:44%;
+    transform:translate(-50%,-50%);
+    opacity:.85;
+  }
+  .lightbox-caption{
+    position:absolute;left:0;right:0;bottom:0;
+    padding:16px 20px;
+    background:linear-gradient(to top, rgba(0,0,0,.65), transparent);
+    font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--paper);
+  }
+  .lightbox-tag{display:block;font-size:9px;opacity:.5;margin-top:4px;font-style:italic;text-transform:none;letter-spacing:.02em;}
+
+  /* ---------- FEATURED COCKTAILS (black bg) ---------- */
+  .featured{
+    background:var(--black);
+    padding:100px 0;
+  }
+  .featured-head{margin-bottom:56px;}
+  .featured-head .eyebrow{color:var(--grey);}
+  .featured-head h2{
+    font-family:var(--serif);
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(30px,4.5vw,46px);
+    margin-top:14px;
+    max-width:16ch;
+  }
+  .featured-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:1px;
+    background:var(--line-on-black);
+    border:1px solid var(--line-on-black);
+  }
+  .f-card{
+    background:var(--black);
+    padding:40px 30px;
+    display:flex;flex-direction:column;
+    min-height:280px;
+  }
+  .f-num{font-family:var(--mono);font-size:11px;color:var(--grey);}
+  .f-name{
+    font-family:var(--serif);
+    font-size:26px;
+    font-weight:500;
+    margin-top:20px;
+    margin-bottom:16px;
+  }
+  .f-desc{font-size:14px;color:var(--grey);line-height:1.7;flex:1;}
+  .f-price{font-family:var(--mono);font-size:15px;margin-top:22px;padding-top:16px;border-top:1px solid var(--line-on-black);}
+
+  /* ---------- VISIT (black bg) ---------- */
+  .visit{
+    background:var(--black);
+    padding:20px 0 110px;
+  }
+  .visit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:64px;
+    align-items:start;
+  }
+  .visit h2{
+    font-family:var(--serif);
+    font-weight:600;
+    font-size:clamp(34px,5vw,52px);
+    margin-top:14px;
+    margin-bottom:34px;
+  }
+  .visit-block{margin-bottom:30px;}
+  .visit-label{font-family:var(--mono);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:8px;}
+  .visit-value{font-size:16px;line-height:1.6;}
+  .visit-value a:hover{text-decoration:underline;}
+  .placeholder{color:var(--grey);font-style:italic;}
+  .reserve-btn{
+    display:inline-flex;align-items:center;gap:10px;
+    margin-top:10px;
+    font-family:var(--mono);
+    font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+    background:var(--paper);color:var(--black);
+    padding:16px 30px;border-radius:100px;
+    transition:transform .25s ease;
+  }
+  .reserve-btn:hover{transform:translateY(-2px);}
+  .map-block{
+    aspect-ratio:1/1;
+    border:1px solid var(--line-on-black);
+    position:relative;
+    overflow:hidden;
+    background:
+      repeating-linear-gradient(0deg, transparent, transparent 39px, var(--line-on-black) 40px),
+      repeating-linear-gradient(90deg, transparent, transparent 39px, var(--line-on-black) 40px);
+  }
+  .map-pin{
+    position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+    text-align:center;
+  }
+  .map-pin .dot{width:10px;height:10px;border-radius:50%;background:var(--paper);margin:0 auto 12px;}
+  .map-pin span{font-family:var(--mono);font-size:11px;letter-spacing:.08em;color:var(--grey);}
+  .hours-table{width:100%;border-collapse:collapse;}
+  .hours-table td{padding:9px 0;border-top:1px dashed var(--line-on-black);font-size:14px;}
+  .hours-table tr:first-child td{border-top:none;}
+  .hours-table td:first-child{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--grey);}
+  .hours-table td:last-child{text-align:right;}
+  .social-row{display:flex;gap:22px;margin-top:6px;}
+  .social-row a{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line-on-black);padding-bottom:2px;}
+  .social-row a:hover{border-color:var(--paper);}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    background:var(--black);
+    border-top:1px solid var(--line-on-black);
+    padding:36px 0;
+  }
+  .footer-row{
+    display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px;
+  }
+  .footer-mark{font-family:var(--serif);font-size:16px;}
+  .footer-note{font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;color:var(--grey);}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .concept-grid,.visit-grid{grid-template-columns:1fr;gap:36px;}
+    .featured-grid{grid-template-columns:1fr;}
+    .nav-links{
+      position:fixed;top:0;right:0;height:100svh;width:min(78vw,320px);
+      background:var(--black-soft);
+      flex-direction:column;align-items:flex-start;justify-content:center;
+      gap:26px;padding:40px;
+      transform:translateX(100%);
+      transition:transform .4s cubic-bezier(.2,.7,.3,1);
+      border-left:1px solid var(--line-on-black);
+    }
+    .nav-links.open{transform:translateX(0);}
+    .nav-links a{font-size:13px;}
+    .nav-cta{display:none;}
+    .nav-links .nav-cta-mobile{display:inline-block;font-family:var(--mono);font-size:12px;border:1px solid var(--line-on-black);padding:10px 20px;border-radius:100px;}
+    .nav-burger{display:flex;}
+  }
+  @media (max-width:600px){
+    .wrap{padding:0 20px;}
+    .concept,.menu-section,.featured,.visit{padding-left:0;padding-right:0;}
+    .tabs{gap:8px;}
+    .tab-btn{padding:10px 18px;font-size:11px;}
+    .cat-items{grid-template-columns:1fr;gap:24px;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-mark">Casa <em>de</em> Nadie</a>
+  <div class="nav-links" id="navLinks">
+    <a href="#concepto">Concepto</a>
+    <a href="#menu" id="navMenuLink" data-target-tab="COMIDA">Menú</a>
+    <a href="#menu" id="navBarraLink" data-target-tab="BARRA">Barra</a>
+    <a href="#visitanos">Visítanos</a>
+    <a href="#visitanos" class="nav-cta-mobile">Reservar</a>
+  </div>
+  <a href="#visitanos" class="nav-cta">Reservar</a>
+  <button class="nav-burger" id="navBurger" aria-label="Abrir menú">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<header class="hero" id="top">
+  <p class="hero-eyebrow">Cocina venezolana-caribeña</p>
+  <div class="door-scene" aria-hidden="true">
+    <div class="door-frame"></div>
+    <div class="door-leaf"></div>
+  </div>
+  <h1 class="wordmark"><span class="de">Casa de</span>Nadie</h1>
+  <p class="hero-tagline">La puerta que nadie cierra. Un lugar de todos.</p>
+  <div class="scroll-cue"><span>Bajar</span><i></i></div>
+</header>
+
+<div class="edge edge-to-paper"></div>
+
+<section class="concept" id="concepto">
+  <div class="wrap concept-grid">
+    <div class="reveal">
+      <p class="eyebrow">El concepto</p>
+      <h2>Nadie es dueño de esta casa,<br>por eso es de todos.</h2>
+    </div>
+    <div class="concept-body reveal reveal-delay-1">
+      <p>En el corazón de la Ciudad Colonial, lo dominicano y lo venezolano se sientan en la misma mesa: mofongo, arepas, cachapas y patacones, hechos en casa y en porciones generosas. Ven a probarlo.</p>
+      <p>En la barra, la coctelería propia lleva el nombre de la casa — <em>Que Nadie Nos Vea</em>, <em>Sola en Casa</em>, <em>Casa Encendida</em>. Te esperamos.</p>
+      <div class="concept-stats">
+        <div><div class="stat-num">26</div><div class="stat-label">Categorías</div></div>
+        <div><div class="stat-num">130+</div><div class="stat-label">Platos & tragos</div></div>
+        <div><div class="stat-num">8</div><div class="stat-label">Cócteles de autor</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="menu-section" id="menu">
+  <div class="wrap">
+    <div class="menu-head reveal">
+      <p class="eyebrow">La carta completa</p>
+      <h2>Nuestro Menú</h2>
+    </div>
+
+    <div class="tabs reveal">
+      <button class="tab-btn active" data-tab="COMIDA">Comida</button>
+      <button class="tab-btn" data-tab="BEBIDAS">Bebidas</button>
+      <button class="tab-btn" data-tab="BARRA" id="barra">Barra</button>
+    </div>
+    <div id="tabPanels"></div>
+  </div>
+</section>
+
+<section class="featured">
+  <div class="wrap">
+    <div class="featured-head reveal">
+      <p class="eyebrow">De la casa</p>
+      <h2>Tres cócteles que solo existen aquí</h2>
+    </div>
+    <div class="featured-grid">
+      <div class="f-card reveal">
+        <span class="f-num">01</span>
+        <h3 class="f-name">Que Nadie Nos Vea</h3>
+        <p class="f-desc">Vodka, amaretto, crema de coco y zumo de chinola. El trago que le da nombre a las escapadas de la casa.</p>
+        <span class="f-price">RD$ 380.00</span>
+      </div>
+      <div class="f-card reveal reveal-delay-1">
+        <span class="f-num">02</span>
+        <h3 class="f-name">Sola en Casa</h3>
+        <p class="f-desc">Vodka, zumo de chinola, cordial de fresa y anís estrellado. Directo, floral, sin compañía necesaria.</p>
+        <span class="f-price">RD$ 360.00</span>
+      </div>
+      <div class="f-card reveal reveal-delay-2">
+        <span class="f-num">03</span>
+        <h3 class="f-name">Casa Encendida</h3>
+        <p class="f-desc">Tequila reposado, jugo de mango, sirope de chile y limón. Dulce al principio, con carácter al final.</p>
+        <span class="f-price">RD$ 380.00</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="edge edge-to-black"></div>
+
+<section class="visit" id="visitanos">
+  <div class="wrap">
+    <p class="eyebrow reveal">Visítanos</p>
+    <h2 class="reveal">Te dejamos<br>la puerta abierta.</h2>
+    <div class="visit-grid">
+      <div class="reveal">
+        <div class="visit-block">
+          <div class="visit-label">Dirección</div>
+          <div class="visit-value">Calle Isabel la Católica #204<br>Ciudad Colonial, Santo Domingo</div>
+        </div>
+        <div class="visit-block">
+          <div class="visit-label">Horario</div>
+          <table class="hours-table">
+            <tr><td>Todos los días</td><td>8:30 AM – 11:30 PM</td></tr>
+          </table>
+          <div class="visit-value" style="font-size:12px;color:var(--grey);margin-top:8px;">Los horarios pueden variar</div>
+        </div>
+        <div class="visit-block">
+          <div class="visit-label">Contacto</div>
+          <div class="visit-value"><a href="tel:+18492789315">+1 (849) 278-9315</a></div>
+        </div>
+        <a href="https://wa.me/18492789315?text=Hola%2C%20%C2%BFtienen%20reservas%20disponibles%3F" target="_blank" rel="noopener" class="reserve-btn">Reservar una mesa →</a>
+      </div>
+      <div class="map-block reveal reveal-delay-1">
+        <iframe
+          src="https://www.google.com/maps?q=18.475976,-69.8840458&z=17&output=embed"
+          width="100%" height="100%" style="border:0;filter:grayscale(1) invert(92%) contrast(85%);"
+          allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+          title="Ubicación de Casa de Nadie en el mapa"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span class="footer-mark">Casa de Nadie</span>
+    <span class="footer-note">*Impuestos no incluidos · Menú sujeto a cambios</span>
+    <span class="footer-note">© <span id="year"></span> Todos los derechos reservados</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Vista ampliada del producto">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Cerrar imagen">&times;</button>
+  <div class="lightbox-box" id="lightboxBox">
+    <span class="lightbox-glow" id="lightboxGlow"></span>
+    <svg class="lightbox-icon" id="lightboxIcon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></svg>
+    <div class="lightbox-caption">
+      <span id="lightboxName"></span>
+      <span class="lightbox-tag">Imagen referencial</span>
+    </div>
+  </div>
+</div>
+
+<script>
+const MENU = {"COMIDA":[{"name":"ENTRADAS","items":[{"name":"DIP DE ESPINACAS & GUANCIALE","price":"450.00","desc":"Crema de espinacas con parmesano, hongos portobello & guanciale tostado. Servidos con chips de la casa."},{"name":"QUESO DE HOJA STICKS","price":"350.00","desc":"Bastoncitos de queso de hoja empanizados, servidos con salsa marinara tradicional de tomates San Marzano."},{"name":"PROVOLONGA","price":"395.00","desc":"Queso de hoja fundido, crumble de longaniza, polvo de hongo porcini & rúcula fresca con tomates cherry confitados en el tope, acompañado con chips."},{"name":"TEQUEYOYO INVERTIDO","price":"450.00","desc":"Tequeños rellenos de queso, bañados en crema de plátano maduro & crumble de txistorra."},{"name":"MINI AREPITAS DE CHICHARRON","price":"275.00","desc":"Arepitas fritas mezcladas con chicharrón, acompañadas de alioli de ajo confitado & cilantro."},{"name":"MOFONGO BALLS DE CHIVO & AGUACATE","price":"350.00","desc":"Croquetas de mofongo, sobre chivo en su jugo, alioli de chipotle & crema de aguacate en el tope."}]},{"name":"ENSALADAS","items":[{"name":"ENSALADA CESAR","price":"475.00","desc":"César tradicional con lechuga romana, croutones, parmesano y dressing césar."},{"name":"ENSALADA DE RUCULA & SALMON","price":"675.00","desc":"Rúcula, tomates cherry, queso de hoja, pesto & salmón."}]},{"name":"ESPECIALES","items":[{"name":"PECHUGA DE POLLO AL GRILL","price":"550.00","desc":"8 oz. de pechuga de pollo a la parrilla, acompañada de su elección de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."},{"name":"PECHUGA DE POLLO EN CREMA DE HONGOS","price":"595.00","desc":"8 oz. de pechuga a la parrilla bañada en crema de hongos portobello crimini, acompañada de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."},{"name":"PECHUGA PARMESANA","price":"650.00","desc":"Pechuga de pollo empanizada sobre salsa pomodoro, gratinada con queso de hoja y parmesano, acompañada de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."},{"name":"TENDERLOIN","price":"850.00","desc":"Filete de res a la parrilla de 8 oz., acompañado de su elección de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."},{"name":"SALMON A LA NARANJA","price":"995.00","desc":"Filete de salmón de 8 oz. bañado en salsa de naranja y sweet chili, acompañado de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."},{"name":"PINCHO DE CAMARONES","price":"725.00","desc":"Brocheta de camarones a la parrilla, acompañada de papas fritas sazonadas, papines rostizados, puré de papas o vegetales salteados."}]},{"name":"HAMBURGUESAS","items":[{"name":"HAMBURGUESA CLASICA","price":"850.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, applewood bacon, queso cheddar americano, salsa de la casa, lechuga, tomate & cebolla roja. (Incluye papas fritas)"},{"name":"HAMBURGUESA CARBONARA","price":"875.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, carbonara tradicional con yema de huevo emulsionada con pecorino romano, parmesano & guanciale. (Incluye papas fritas)"},{"name":"HAMBURGUESA FONDUE","price":"950.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, ahogado en salsa 4 quesos con rúcula, tomates cherry & mermelada de tomate. (Incluye papas fritas)"},{"name":"HAMBURGUESA FOIE GRAS","price":"995.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, foie gras, mermelada de blueberries & rúcula. (Incluye papas fritas)"},{"name":"HAMBURGUESA PORCINI","price":"1095.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, crema de hongos porcini, queso de hoja gratinado, rúcula & tomates cherry. (Incluye papas fritas)"},{"name":"HAMBURGUESA CHIVO AHUMADO & BRIE","price":"975.00","desc":"Pan brioche, 8 oz. de carne CAB a la parrilla, chivo de la casa, dijonaise, papas paja, rúcula, tomate cherry & queso brie gratinado, ahumada en el momento. (Incluye papas fritas)"}]},{"name":"AREPAS","items":[{"name":"AREPA POLLO & DANES","price":"450.00","desc":"Pollo mechado con azafrán & aceitunas verdes, queso danés & alioli de ajo confitado con cilantro."},{"name":"AREPA OSOBUCO","price":"575.00","desc":"Osobuco a baja temperatura desmenuzado, queso danés & alioli de ajo confitado con cilantro."},{"name":"AREPA CHIVO","price":"595.00","desc":"Chivo en su propio jugo, queso de hoja, aguacate & alioli de chipotle."}]},{"name":"CACHAPAS","items":[{"name":"CACHAPA CLASICA","price":"475.00","desc":"Queso de hoja & alioli de ajo confitado con cilantro."},{"name":"CACHAPA POLLO","price":"525.00","desc":"Pollo mechado con azafrán & aceitunas verdes, queso de hoja & alioli de ajo confitado con cilantro."},{"name":"CACHAPA CHICHARRON","price":"725.00","desc":"Chicharrón de la casa, aguacate, cebolla roja encurtida, queso de hoja & alioli de ajo confitado con cilantro."},{"name":"CACHAPA CHIVO","price":"695.00","desc":"Chivo en su propio jugo, queso de hoja, aguacate & alioli de chipotle."},{"name":"CACHAPA OSOBUCO","price":"675.00","desc":"Osobuco a baja temperatura desmenuzado, queso de hoja & alioli de ajo confitado con cilantro."}]},{"name":"PATACONES","items":[{"name":"PATACÓN COMPLETO POLLO","price":"650.00","desc":"Tostones gigantes de plátano verde rellenos de pollo mechado, coleslaw, jamón, queso de hoja, aguacate & salsa de ajo."},{"name":"PATACÓN COMPLETO OSOBUCO","price":"850.00","desc":"Tostones gigantes de plátano verde rellenos de osobuco, coleslaw, jamón, queso de hoja, aguacate & salsa de ajo."},{"name":"PATACÓN COMPLETO CHIVO","price":"895.00","desc":"Tostones gigantes de plátano verde rellenos de chivo, coleslaw, jamón, queso de hoja, aguacate & salsa de ajo."},{"name":"PATACÓN COMPLETO CAMARONES","price":"925.00","desc":"Tostones gigantes de plátano verde rellenos de camarones, coleslaw, jamón, queso de hoja, aguacate & salsa de ajo."},{"name":"PATACÓN SE FUE MADURO","price":"895.00","desc":"Tostones gigantes de plátano maduro, queso de hoja, pesto, rúcula, tomates cherry confitados & chicharrón de la casa."}]},{"name":"MOFONGOS","items":[{"name":"MOFONGO TRADICIONAL","price":"620.00","desc":"Plátano verde frito machacado en el pilón con chicharrón de la casa & caldito. Acompañado de carnita frita, longaniza o ambas."},{"name":"MOFONGO COMBI","price":"650.00","desc":"Combinación de plátano maduro & verde frito machacado en el pilón con chicharrón de la casa & caldito, crema de plátano maduro, crumble de txistorra & longaniza en el tope."},{"name":"MOFONGO YUCA & QUESO","price":"695.00","desc":"Yuca frita machacada en el pilón con chicharrón de la casa, queso de hoja & caldito y pesto tradicional de piñones en el tope."},{"name":"CHIVOFONGO","price":"695.00","desc":"Plátano verde frito machacado en el pilón con chivo & caldito, queso de hoja gratinado, chivo en su propio jugo, aguacate y alioli de chipotle."},{"name":"CAMAROFONGO","price":"875.00","desc":"Plátano verde frito machacado en el pilón con camarones & caldito, camarones salteados en el tope & velouté."},{"name":"MOFONGO TRIO","price":"895.00","desc":"Plátano verde frito machacado en el pilón combinado con camarones, filete de res & pechuga de pollo, bañados en crema de hongos portobello."}]},{"name":"POSTRES","items":[{"name":"CHICHA TRADICIONAL VENEZOLANA","price":"200.00","desc":""},{"name":"CHEESECAKE","price":"250.00","desc":"Porción de cheesecake tradicional, acompañado de una bola de helado de vainilla y sirope de caramelo."},{"name":"BROWNIE A LA MODA","price":"250.00","desc":"Brownie de chocolate oscuro servido tibio, acompañado de una bola de helado de vainilla y un toque de sirope de chocolate."},{"name":"PUDIN DE PAN CON ALMENDRAS","price":"200.00","desc":"Receta artesanal con especias dulces & almendras tostadas, servido tibio con un toque de caramelo."}]}],"BEBIDAS":[{"name":"CAFÉ","items":[{"name":"ESPRESSO","price":"90.00","desc":""},{"name":"CORTADO","price":"110.00","desc":""},{"name":"LATTE","price":"120.00","desc":""},{"name":"CAPPUCCINO","price":"120.00","desc":""},{"name":"MOCACCINO","price":"130.00","desc":""},{"name":"AMERICANO","price":"110.00","desc":""},{"name":"ICED AMERICANO","price":"130.00","desc":""},{"name":"ICED LATTE","price":"140.00","desc":""},{"name":"ICED CAPPUCCINO","price":"140.00","desc":""},{"name":"FRAPPUCCINO DE CARAMELO","price":"200.00","desc":""},{"name":"FRAPPUCCINO DE CHOCOLATE","price":"200.00","desc":""}]},{"name":"JUGOS NATURALES","items":[{"name":"JUGO DE LIMON","price":"150.00","desc":""},{"name":"JUGO DE MANGO","price":"150.00","desc":""},{"name":"JUGO DE CHINOLA","price":"180.00","desc":""},{"name":"JUGO DE FRESA","price":"180.00","desc":""}]},{"name":"JUGOS COMBINADOS","items":[{"name":"JUGO DE FRESA Y LIMON","price":"200.00","desc":""},{"name":"JUGO DE CHINOLA Y LIMON","price":"200.00","desc":""},{"name":"JUGO DE COCO, LIMON Y MENTA","price":"200.00","desc":""},{"name":"JUGO DE LIMON CON YERBABUENA","price":"200.00","desc":""},{"name":"YELLOW FLOWER (mango, piña, naranja, limón, y chinola)","price":"230.00","desc":""}]},{"name":"BATIDOS","items":[{"name":"BATIDO DE MANGO","price":"200.00","desc":""},{"name":"BATIDO DE FRESA","price":"200.00","desc":""},{"name":"BATIDO DE LIMON","price":"200.00","desc":""},{"name":"BATIDO DE CHINOLA","price":"200.00","desc":""}]},{"name":"BEBIDAS ESPECIALES","items":[{"name":"ICE TEA","price":"120.00","desc":""},{"name":"MALTA POLAR","price":"150.00","desc":""},{"name":"FRESCOLITA","price":"120.00","desc":""}]},{"name":"AGUA","items":[{"name":"AGUA","price":"50.00","desc":""},{"name":"AGUA PERRIER","price":"200.00","desc":""}]},{"name":"ENERGIZANTES","items":[{"name":"RED BULL","price":"180.00","desc":""}]},{"name":"SODAS","items":[{"name":"SODA","price":"70.00","desc":""},{"name":"COCA COLA","price":"70.00","desc":""},{"name":"COCA COLA CERO","price":"70.00","desc":""},{"name":"SPRITE","price":"70.00","desc":""}]}],"BARRA":[{"name":"CERVEZAS","items":[{"name":"PRESIDENTE DURA","price":"250.00","desc":""},{"name":"PRESIDENTE LIGHT","price":"250.00","desc":""},{"name":"CORONA","price":"275.00","desc":""},{"name":"MODELO RUBIA","price":"275.00","desc":""},{"name":"MODELO NEGRA","price":"285.00","desc":""},{"name":"HEINEKEN","price":"275.00","desc":""}]},{"name":"CÓCTELES CLÁSICOS","items":[{"name":"MOJITO","price":"320.00","desc":"Ron blanco, menta, sprite, limón, chinola, mango, coco."},{"name":"MOJITO ESPECIAL","price":"340.00","desc":"Ron blanco, menta, sprite, (fresa y jamaica)."},{"name":"MARGARITA","price":"360.00","desc":"Tequila, cointreau, (limón, chinola, coco, fresa, mango)."},{"name":"DAIQUIRI","price":"320.00","desc":"Ron blanco, jarabe de goma, (limón, chinola)."},{"name":"SEX ON THE BEACH","price":"350.00","desc":"Vodka, licor de durazno, jugo de naranja, cranberry."},{"name":"GIN TONIC","price":"340.00","desc":"Ginebra, agua tónica, limón, rama canela."},{"name":"MOLOTOV","price":"360.00","desc":"Vodka, ron oscuro, Blue Curacao, fresas, zumo de naranja, jarabe de goma."},{"name":"LONG ISLAND ICE TEA","price":"360.00","desc":"Vodka, tequila, ron blanco, Cointreau, ginebra, limón, Coca Cola."},{"name":"PIÑA COLADA","price":"360.00","desc":"Ron blanco, crema de coco y jugo de piña."},{"name":"COSMOPOLITAN","price":"360.00","desc":"Vodka, Cointreau, Cranberry y Zumo de Limón."},{"name":"SOUTHSIDE","price":"360.00","desc":"Gin, Menta, Zumo de Limón y Azúcar Líquida."}]},{"name":"CÓCTELES DE AUTOR","items":[{"name":"UMBRAL","price":"360.00","desc":"Ron dorado, cointreau, zumo de chinola, zumo de naranja, zumo de limón y macerado de Jamaica."},{"name":"GREEN TROPICAL","price":"360.00","desc":"Tequila, licor de melón, mix de manzana verde, zumo de limón."},{"name":"HABITACION ROSA","price":"380.00","desc":"Vodka Stoli, licor de banana, piña, fresa, leche evaporada y crema de coco."},{"name":"BURURUN","price":"380.00","desc":"Whisky Jacks Daniels, licor de coco, amargo de angostura, zumo de limón, zumo de naranja, jarabe de goma."},{"name":"JARDIN SECRETO","price":"360.00","desc":"Vodka Stoli, cranberry, zumo de limón, sirope fresa, menta."},{"name":"SOLA EN CASA","price":"360.00","desc":"Vodka, Zumo de Chinola, Cordial de Fresa y Anís Estrellado."},{"name":"QUE NADIE NOS VEA","price":"380.00","desc":"Vodka, Amaretto, Crema de Coco y Zumo de Chinola."},{"name":"CASA ENCENDIA","price":"380.00","desc":"Tequila Reposado, Jugo de Mango, Sirop de Chile y Limón"}]},{"name":"RON","items":[{"name":"BRUGAL LEYENDA","price":"365.00","desc":""},{"name":"BRUGAL DOBLE RESERVA","price":"320.00","desc":""},{"name":"BRUGAL EXTRA VIEJO","price":"280.00","desc":""},{"name":"BRUGAL XV","price":"280.00","desc":""},{"name":"BRUGAL AÑEJO","price":"250.00","desc":""},{"name":"BARCELÓ IMPERIAL","price":"360.00","desc":""},{"name":"BARCELÓ GRAN AÑEJO","price":"250.00","desc":""},{"name":"BARCELÓ AÑEJO","price":"250.00","desc":""}]},{"name":"GINEBRA","items":[{"name":"TANQUERAY","price":"320.00","desc":""},{"name":"BEEFEATER","price":"320.00","desc":""},{"name":"BOMBAY","price":"320.00","desc":""}]},{"name":"WHISKY","items":[{"name":"BUCHANAN'S 12","price":"470.00","desc":""},{"name":"JACK DANIEL'S No. 12","price":"360.00","desc":""},{"name":"JACK DANIEL'S HONEY","price":"360.00","desc":""},{"name":"DEWAR'S WHITE LABEL","price":"300.00","desc":""},{"name":"SOMETHING SPECIAL","price":"300.00","desc":""},{"name":"JOHNNIE WALKER BLACK LABEL","price":"460.00","desc":""},{"name":"OLD PARR 12","price":"360.00","desc":""}]},{"name":"VODKA","items":[{"name":"STOLI","price":"320.00","desc":""},{"name":"ABSOLUT","price":"350.00","desc":""},{"name":"TITO'S","price":"380.00","desc":""},{"name":"GREY GOOSE","price":"450.00","desc":""}]},{"name":"TEQUILA","items":[{"name":"JOSÉ CUERVO","price":"320.00","desc":""},{"name":"JIMADOR","price":"320.00","desc":""},{"name":"JARAMA","price":"320.00","desc":""}]},{"name":"DIGESTIVOS","items":[{"name":"BAILEYS","price":"260.00","desc":""},{"name":"COINTREAU","price":"385.00","desc":""},{"name":"SHOT FIREBALL","price":"380.00","desc":""},{"name":"AMARETTO","price":"250.00","desc":""},{"name":"SAMBUCA","price":"250.00","desc":""}]}]};
+
+function fmt(price){
+  const n = parseFloat(price);
+  return 'RD$ ' + n.toLocaleString('es-DO', {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+/* ---- placeholder de imágenes por producto (simulación, sin fotos reales) ---- */
+const ICONS = {
+  plate:'<circle cx="32" cy="32" r="20"/><circle cx="32" cy="32" r="10"/>',
+  leaf:'<path d="M18 42C18 24 30 14 46 14C46 30 36 42 18 42Z"/><path d="M20 40C26 32 32 26 44 16"/>',
+  burger:'<path d="M14 26C14 20 22 16 32 16C42 16 50 20 50 26"/><line x1="12" y1="32" x2="52" y2="32"/><line x1="13" y1="38" x2="51" y2="38"/><path d="M12 44C12 44 14 48 32 48C50 48 52 44 52 44"/>',
+  stack:'<ellipse cx="32" cy="42" rx="18" ry="6"/><ellipse cx="32" cy="34" rx="16" ry="5.5"/><ellipse cx="32" cy="26" rx="14" ry="5"/>',
+  bowl:'<path d="M14 28C14 28 14 46 32 46C50 46 50 28 50 28"/><line x1="10" y1="28" x2="54" y2="28"/><circle cx="25" cy="22" r="2"/><circle cx="33" cy="19" r="2"/><circle cx="40" cy="23" r="2"/>',
+  cake:'<path d="M20 46L32 16L44 46Z"/><line x1="20" y1="46" x2="44" y2="46"/><circle cx="32" cy="12" r="2.5"/>',
+  coffee:'<path d="M16 24H42V38C42 45 36 50 29 50C22 50 16 45 16 38V24Z"/><path d="M42 28H46C49 28 51 30 51 33C51 36 49 38 46 38H42"/><path d="M22 18C22 15 25 15 25 12"/><path d="M31 18C31 15 34 15 34 12"/>',
+  'glass-juice':'<path d="M22 16H42L38 48H26L22 16Z"/><line x1="34" y1="8" x2="30" y2="28"/>',
+  bottle:'<path d="M28 8H36V16C36 16 40 20 40 26V50C40 53 37 56 34 56H30C27 56 24 53 24 50V26C24 20 28 16 28 16V8Z"/><line x1="28" y1="8" x2="36" y2="8"/>',
+  beer:'<rect x="14" y="20" width="26" height="30" rx="2"/><path d="M40 26H46C48 26 50 28 50 30V38C50 40 48 42 46 42H40"/><line x1="14" y1="26" x2="40" y2="26"/>',
+  cocktail:'<path d="M14 16H50L32 36V52"/><line x1="24" y1="52" x2="40" y2="52"/>',
+  spirit:'<path d="M20 18H44L40 50H24L20 18Z"/><line x1="21.5" y1="36" x2="42.5" y2="36"/><rect x="28" y="25" width="8" height="8" rx="1.5"/>'
+};
+const CATEGORY_ICON = {
+  'ENTRADAS':'plate','ESPECIALES':'plate','ENSALADAS':'leaf','HAMBURGUESAS':'burger',
+  'AREPAS':'stack','CACHAPAS':'stack','PATACONES':'bowl','MOFONGOS':'bowl','POSTRES':'cake',
+  'CAFÉ':'coffee','JUGOS NATURALES':'glass-juice','JUGOS COMBINADOS':'glass-juice','BATIDOS':'glass-juice',
+  'BEBIDAS ESPECIALES':'bottle','AGUA':'bottle','ENERGIZANTES':'bottle','SODAS':'bottle',
+  'CERVEZAS':'beer','CÓCTELES CLÁSICOS':'cocktail','CÓCTELES DE AUTOR':'cocktail',
+  'RON':'spirit','GINEBRA':'spirit','WHISKY':'spirit','VODKA':'spirit','TEQUILA':'spirit','DIGESTIVOS':'spirit'
+};
+const TAB_TINT = {COMIDA:'#caa06a', BEBIDAS:'#7fb89c', BARRA:'#a56f8f'};
+const REVEAL_DELAYS = ['reveal-delay-1','reveal-delay-2','reveal-delay-3'];
+
+function placeholderImg(catName, tabKey, idx, itemName){
+  const iconKey = CATEGORY_ICON[catName] || 'plate';
+  const icon = ICONS[iconKey] || ICONS.plate;
+  const tint = TAB_TINT[tabKey] || '#caa06a';
+  const delayClass = REVEAL_DELAYS[idx % REVEAL_DELAYS.length];
+  const safeName = itemName.replace(/"/g,'&quot;');
+  return `<div class="item-img reveal ${delayClass}" data-icon="${iconKey}" data-tint="${tint}" data-name="${safeName}" role="button" tabindex="0" aria-label="Ver imagen de ${safeName} más de cerca">
+      <span class="item-img-glow" style="background:radial-gradient(circle at 50% 38%, ${tint}40, transparent 70%)"></span>
+      <svg class="item-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color:var(--paper)">${icon}</svg>
+      <span class="img-tag">Imagen referencial</span>
+    </div>`;
+}
+
+function buildPanels(){
+  const container = document.getElementById('tabPanels');
+  Object.keys(MENU).forEach((tabKey, tabIdx) => {
+    const panel = document.createElement('div');
+    panel.className = 'tab-panel' + (tabIdx === 0 ? ' active' : '');
+    panel.dataset.panel = tabKey;
+
+    MENU[tabKey].forEach((cat, catIdx) => {
+      const catEl = document.createElement('div');
+      catEl.className = 'cat reveal' + (catIdx === 0 ? ' open' : '');
+
+      const head = document.createElement('button');
+      head.className = 'cat-head';
+      head.innerHTML = `
+        <span class="cat-head-left">
+          <span class="cat-num">${String(catIdx+1).padStart(2,'0')}</span>
+          <span class="cat-name">${cat.name}</span>
+        </span>
+        <span style="display:flex;align-items:center;gap:14px;">
+          <span class="cat-count">${cat.items.length}</span>
+          <span class="cat-toggle"></span>
+        </span>`;
+
+      const body = document.createElement('div');
+      body.className = 'cat-body';
+      const itemsWrap = document.createElement('div');
+      itemsWrap.className = 'cat-items';
+
+      cat.items.forEach((it, itIdx) => {
+        const row = document.createElement('div');
+        row.className = 'item-card';
+        row.innerHTML = `
+          ${placeholderImg(cat.name, tabKey, itIdx, it.name)}
+          <div class="item-card-body">
+            <div class="item-card-top">
+              <span class="item-name">${it.name}</span>
+              <span class="item-price">${fmt(it.price)}</span>
+            </div>
+            ${it.desc ? `<span class="item-desc">${it.desc}</span>` : ''}
+          </div>`;
+        itemsWrap.appendChild(row);
+      });
+
+      body.appendChild(itemsWrap);
+      head.addEventListener('click', () => {
+        const isOpen = catEl.classList.contains('open');
+        catEl.classList.toggle('open');
+        body.style.maxHeight = isOpen ? '0px' : body.scrollHeight + 'px';
+      });
+
+      catEl.appendChild(head);
+      catEl.appendChild(body);
+      panel.appendChild(catEl);
+
+      if (catIdx === 0) {
+        requestAnimationFrame(() => { body.style.maxHeight = body.scrollHeight + 'px'; });
+      }
+    });
+
+    container.appendChild(panel);
+  });
+}
+buildPanels();
+
+// tabs
+function activateTab(tabKey){
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tabKey));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('active', p.dataset.panel === tabKey));
+  observeReveals();
+}
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => activateTab(btn.dataset.tab));
+});
+
+// nav link "Menú" must jump to the menu AND switch straight to the COMIDA tab
+const navMenuLink = document.getElementById('navMenuLink');
+if (navMenuLink){
+  navMenuLink.addEventListener('click', () => activateTab(navMenuLink.dataset.targetTab));
+}
+
+// nav link "Barra" must jump to the menu AND switch straight to the BARRA tab
+const navBarraLink = document.getElementById('navBarraLink');
+if (navBarraLink){
+  navBarraLink.addEventListener('click', () => activateTab(navBarraLink.dataset.targetTab));
+}
+
+// nav scroll state
+const nav = document.getElementById('nav');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+}, {passive:true});
+
+// mobile nav
+const burger = document.getElementById('navBurger');
+const navLinks = document.getElementById('navLinks');
+burger.addEventListener('click', () => navLinks.classList.toggle('open'));
+navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+// reveal on scroll
+function observeReveals(){
+  const els = document.querySelectorAll('.reveal:not(.in-view)');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting){
+        e.target.classList.add('in-view');
+        io.unobserve(e.target);
+      }
+    });
+  }, {threshold:.12});
+  els.forEach(el => io.observe(el));
+}
+observeReveals();
+
+// lightbox: ver la imagen del producto más de cerca al hacer click
+const lightbox = document.getElementById('lightbox');
+const lightboxBox = document.getElementById('lightboxBox');
+const lightboxGlow = document.getElementById('lightboxGlow');
+const lightboxIcon = document.getElementById('lightboxIcon');
+const lightboxName = document.getElementById('lightboxName');
+const lightboxClose = document.getElementById('lightboxClose');
+
+function openLightbox(imgEl){
+  const iconKey = imgEl.dataset.icon;
+  const tint = imgEl.dataset.tint;
+  lightboxIcon.innerHTML = ICONS[iconKey] || ICONS.plate;
+  lightboxGlow.style.background = `radial-gradient(circle at 50% 38%, ${tint}40, transparent 70%)`;
+  lightboxName.textContent = imgEl.dataset.name || '';
+  lightbox.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  lightboxClose.focus();
+}
+function closeLightbox(){
+  lightbox.classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+const tabPanels = document.getElementById('tabPanels');
+tabPanels.addEventListener('click', (e) => {
+  const imgEl = e.target.closest('.item-img');
+  if (imgEl) openLightbox(imgEl);
+});
+tabPanels.addEventListener('keydown', (e) => {
+  const imgEl = e.target.closest('.item-img');
+  if (imgEl && (e.key === 'Enter' || e.key === ' ')){
+    e.preventDefault();
+    openLightbox(imgEl);
+  }
+});
+lightboxClose.addEventListener('click', closeLightbox);
+lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
